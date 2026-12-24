@@ -82,6 +82,12 @@ dt{color:var(--dim)}dd{margin:0}
 .trip li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--bc)}
 .trip li:not(:last-child)::after{content:"";position:absolute;left:3px;top:15px;bottom:-4px;width:1px;background:var(--bc);opacity:.5}
 .trip small{display:block;font-size:13.5px;color:var(--dim)}
+.sibh{font-size:21px;margin:22px 0 2px}
+.sib{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.35}
+.sib li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sib b{font-weight:600}.sib span{color:var(--dim);font-size:14px}
+.sib small{flex:0 0 100%;font-size:14px;color:var(--dim);margin-top:2px}
+.sib em{font-style:normal;font-weight:600;color:var(--ink)}
 .path{margin:14px 0 0;font-size:15px;line-height:1.2}
 .path b{display:block;font-weight:400;color:var(--dim);margin-bottom:4px}
 .path button{padding:7px 0;border-bottom:1px solid var(--line)}
@@ -109,15 +115,68 @@ dt{color:var(--dim)}dd{margin:0}
 .cols button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:9px 0;font-size:15px;line-height:1.3;border-bottom:1px solid var(--line)}
 .cols button span{color:var(--dim);font-size:14px;text-align:end;flex:none}
 .cols button:hover{background:light-dark(#f7f4f0,#1e1613)}
+.cols summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-weight:600;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
+.cols summary::-webkit-details-marker{display:none}
+.cols summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0;flex:none;transition:transform .2s}
+.cols details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.cols details .sib{padding-left:14px}
+.sam{background:#120d0b;color:#f4efe9;padding-block:34px 30px}
+.sam .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 48px}
+.sam h2{font-size:clamp(34px,7vw,60px);line-height:.98;max-width:12ch}
+.sam p{margin:14px 0 0;max-width:54ch}
+.sam a{color:inherit;text-underline-offset:3px}
+.sam ol{list-style:none;margin:0;padding:0}
+.sam li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:0 14px;padding:11px 0;border-top:1px solid #3a2e28}
+.sam li b{font:800 25px/1 var(--big);color:#ff9a66}
+.sam li span{line-height:1.4;font-size:15.5px}
+@media(min-width:940px){.sam .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.two{padding-block:40px 34px}
+.two .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:40px 56px}
+.two h2{font-size:clamp(30px,5.4vw,42px);max-width:14ch}
+.two p{margin:14px 0 0;max-width:56ch}
+.two svg{display:block;width:100%;max-width:420px;margin:22px 0 4px}
+.two ol{list-style:none;margin:18px 0 0;padding:0}
+.two li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:0 12px;padding:9px 0;border-top:1px solid var(--line)}
+.two li b{font:800 23px/1.05 var(--big);color:var(--bc)}
 footer.band{padding-block:22px 40px;font-size:14px;color:var(--dim)}
 footer p{max-width:72ch;margin:0 0 8px}
 </style>
+<section class="band sam"><div class="wrap">
+<div><h2>Dorothy's uncle won at the Supreme Court</h2>
+<p>Samuel Wixman was Edith's youngest brother. Until now the family notes had him only as a reporter who shared an address with Nathan in 1919. His draft card names “Goldie Wixman my mother.”</p>
+<p>Read the <a href="https://www.courtlistener.com/opinion/6999993/wixman-v-united-states/">appeal he lost</a> and the <a href="https://www.courtlistener.com/opinion/8203443/wixman-v-united-states/">Supreme Court order he won</a>.</p></div>
+<ol>
+<li><b>1911</b><span>Lands in New York with Goldie on 16 July, aged 11, as Scholem Wiesemann.</span></li>
+<li><b>1918</b><span>A student at Yale when he registers for the draft. In uniform that autumn.</span></li>
+<li><b>1930</b><span>In Glendale, California, with his wife Myrtle and a small child.</span></li>
+<li><b>1945</b><span>Asks to become a citizen after 34 years in the country.</span></li>
+<li><b>1947</b><span>A Los Angeles judge says no. He rules that Samuel hasn't proved he is attached to the Constitution. Samuel had brought 31 witnesses, the government 9. The appeal ruling doesn't say what the nine told him.</span></li>
+<li><b>1948</b><span>The Supreme Court throws the ruling out on 6 December for lack of evidence and sends the case back. The Solicitor General himself had suggested it.</span></li>
+<li><b>1949</b><span>The same judge turns him down again. This time he says Samuel hasn't proved he has no ties to Communist organizations. Samuel is teaching at Los Angeles City College, and the ACLU backs another appeal.</span></li>
+<li><b>1950</b><span>Now a poultry rancher in Los Angeles, and still not a citizen on the census. Whether he ever became one is the next thing to find.</span></li>
+</ol></div></section>
+<section class="band two"><div class="wrap">
+<div style="--bc:var(--c6)"><h2>Two brothers married two sisters</h2>
+<svg viewBox="0 0 340 168" role="img" aria-label="Pesach Shriberg's sons Harry and Philip married Yisrael Yosef Needle's daughters Dina and Ethel.">
+<g fill="none" stroke-width="2"><path d="M85 34L42 118M85 34L212 118" stroke="var(--c6)"/><path d="M255 34L128 118M255 34L298 118" stroke="currentColor" opacity=".45"/><path d="M52 126H118M222 126H288" stroke="currentColor" stroke-dasharray="2 4"/></g>
+<g fill="var(--c6)"><circle cx="85" cy="34" r="8"/><circle cx="42" cy="126" r="8"/><circle cx="212" cy="126" r="8"/></g><g fill="currentColor"><circle cx="255" cy="34" r="8"/><circle cx="128" cy="126" r="8"/><circle cx="298" cy="126" r="8"/></g>
+<g fill="currentColor" font-size="14" text-anchor="middle"><text x="85" y="16">Pesach Shriberg</text><text x="255" y="16">Yisrael Yosef Needle</text><g font-weight="600"><text x="42" y="154">Harry</text><text x="128" y="154">Dina</text><text x="212" y="154">Philip</text><text x="298" y="154">Ethel</text></g></g></svg>
+<p>Philip Shriberg's obituary counted four brothers and one sister, and the family notes couldn't say who they all were. Headstones in Woburn did it. Harry, Samuel and Annie are each called a child of Pesach, just as Philip is, and death notices tie in Israel and Max.</p>
+<p>Harry's wife Dina shares a stone with him. It names her father as Yisrael Yosef, the same name carved for Philip's wife Ethel.</p></div>
+<div style="--bc:var(--c7)"><h2>Five boys named Eliot</h2>
+<ol><li><b>1918</b><span>Hillel Schreider, Goldie's father, dies in September.</span></li><li><b>1919</b><span>Emma names a son <strong>Elia</strong>.</span></li><li><b>1920</b><span>Goldie names a son <strong>Eliot</strong>. He grows up to be Dr. Eliot Young.</span></li><li><b>1927</b><span>Jacob names a son <strong>Elliot Hillil</strong>.</span></li><li><b>1931</b><span>Sarah names a son <strong>Elliot</strong>.</span></li><li><b>1932</b><span>Eva names a son <strong>Elliott</strong>.</span></li></ol>
+<p>Ashkenazi families often name a child after someone who has died. Five boys with one name is a strong sign that Emma, Goldie, Jacob, Sarah and Eva were all Hillel's children. Records for the first four name their father as Hillel, Harry or H. Schreider. Eva's birth name still has to be found.</p></div>
+</div></section>
+<section class="band index"><div class="wrap">
+<h2>Brothers and sisters</h2>
+<div class="cols" id="fam"></div>
+</div></section>
 <section class="band index"><div class="wrap">
 <h2>Everyone, by grandparent</h2>
 <div class="cols" id="cols"></div>
 </div></section>
 <footer class="band"><div class="wrap">
-<p>Names, dates and places come from Sam's family file of 22 December 2026, Alex's shared tree and graves guide, and the research notes of 24 December 2026. “Uncertain” means the link rests on one weak or compiled source. Dates for Scott and Gail are left off.</p>
+<p>Names, dates and places come from Sam's family file of 22 December 2026, Alex's shared tree and graves guide, the research notes of 24 December 2026, and a FamilySearch and court-record search for brothers and sisters the same day. “Uncertain” means the link rests on one weak or compiled source. Dates for Scott and Gail are left off. Brothers and sisters who may be living are listed by name only.</p>
 <p>On the map, crossings are drawn as arcs, not real shipping routes. Where a birthplace is unknown, a parent is placed where their child was born, and “Russian Empire” marks a region with no known town. Missing birth and death years are estimated from the next generation; they fade out in Time. Scott and Gail start from their parents' towns.</p>
 <p>Coastlines, borders and rivers: Natural Earth.</p></div></footer>
 
@@ -141,7 +200,7 @@ const P=[
 [12,"Louis P. Tankel","1898","Boston","2 Jul 1970","","s"],
 [13,"Amy Shriberg","1900","Massachusetts","13 Apr 1987","","s"],
 [14,"Morris Young","15 Apr 1892","Warsaw","31 Aug 1963","","s"],
-[15,"Goldie Schreider","12 Apr 1898","Vilna area, now Lithuania","26 Jul 1964","","s"],
+[15,"Goldie Schreider","12 Apr 1898","Vilna region, probably Lebedevo, now in Belarus","26 Jul 1964","","s"],
 [16,"Samuel S. Cohen","about 1868","Russian Empire","24 Oct 1942","New Haven","s","Neither parent is named.","Death certificate, New Haven, 24 Oct 1942"],
 [17,"Mollie Kolinsky","about 1868","Russian Empire","27 Aug 1923","New Haven","s","Her mother, and her father's surname.","Death certificate, New Haven, 27 Aug 1923"],
 [18,"Edward R. Mayer","17 Jun 1877","New Haven","7 Aug 1945","New Haven","s"],
@@ -155,7 +214,7 @@ const P=[
 [27,"Ethel Needleman","about 1869","Lithuania","15 Sep 1934","Newton","s","Her mother has no name yet.","Probate file 209625, Middlesex"],
 [28,"Louis Gitkes","","","","","s","Neither parent is named.","Bialystok births, about 1892–1902"],
 [29,"Fannie Janowsky","","","24 Mar 1944","Boston","s","Her mother. Two records give Chie and Esther Vinegar.","Death certificate, Boston, 24 Mar 1944"],
-[30,"Hillel “Harry” Schreider","","","10 Sep 1918","","s","His wife's name, which is what ties Goldie to him.","Original 1918 death return, Everett or Boston"],
+[30,"Hillel “Harry” Schreider","","Probably Lebedevo","10 Sep 1918","","s","His wife's name. In 1914 his daughter Sarah left a mother behind in Lebedevo.","Original 1918 death return, Everett or Boston"],
 [31,"Ida Brutner","","","","","s","Neither parent is named.","Her own death record, town unknown"],
 [34,"Avraham Yitzchak","","","","","u"],
 [36,"Louis August Mayer","24 Mar 1830","Bad Dürkheim","6 Dec 1915","New Haven","s"],
@@ -165,8 +224,8 @@ const P=[
 [46,"David","","","","","u"],
 [48,"Natan Nata Tankel","","","","","f"],
 [50,"Yehuda Leib Yaffe","","","","","f"],
-[52,"Harry Pesach Shriberg","May 1845","Russian Empire","","","s","Whether Boston deaths of 1908 and 1913 are his and Ida's.","Philip Shriberg's marriage or death return"],
-[53,"Ida Kroop","Apr 1845","Russian Empire","","","s","Whether Boston deaths of 1908 and 1913 are hers and Harry's.","Philip Shriberg's marriage or death return"],
+[52,"Harry Pesach Shriberg","May 1845","Russian Empire","13 Dec 1908","Boston","s"],
+[53,"Ida Kroop","Apr 1845","Russian Empire","23 Mar 1913","Boston","s"],
 [54,"Yisrael Yosef Needle","","","","","f"],
 [58,"Rabbi Shlomo Janowsky","about 1851","","","","f"],
 [60,"Eliezer HaKohen Schreider","","","","","f"],
@@ -174,10 +233,10 @@ const P=[
 [73,"Sybilla Schmitt","","","","","s"],
 [74,"Abraham Weil","11 Jun 1812","Ellerstadt","14 Oct 1890","Frankenthal","s"],
 [75,"Theresa Goldschmidt","about 1804","Frankenthal","1 Oct 1844","Frankenthal","s"],
-[104,"Harris Shriberg","","","","","u"],
-[105,"Ethel","","","","","u"],
-[106,"Samuel Kroop","","","","","u"],
-[107,"Leah","","","","","u"],
+[104,"Harris Shriberg","","","","","s"],
+[105,"Ethel","","","","","s","Her family name.","Boston death return of 13 Dec 1908"],
+[106,"Samuel Kroop","","","","","s"],
+[107,"Leah","","","","","s","Her family name.","Boston death return of 23 Mar 1913"],
 [148,"Abraham Weil senior","","","1830","Ellerstadt","s"],
 [149,"Sara Löb","about 1777","","","","s"],
 [150,"Eduard Goldschmidt","about 1768","Baden","14 Sep 1847","Frankenthal","s"],
@@ -189,13 +248,13 @@ const P=[
 [594,"Enzel Feitel","","Friedelsheim family","","","u"],
 [595,"Schönle","","Friedelsheim family","","","u"]
 ];
-const NEW={48:"From the Hebrew on Moses Tankel's Woburn headstone",50:"From Fanny's headstone. Her birth name was unknown before then",54:"From Ethel Shriberg's headstone at Beth David",58:"Named on the 1911 ship list and on Fannie's headstone",60:"From Hillel's headstone. Depends on Hillel being Goldie's father"};
+const NEW={48:"From the Hebrew on Moses Tankel's Woburn headstone",50:"From Fanny's headstone. Her birth name was unknown before then",54:"Named on the headstones of two daughters, Ethel and Dina",58:"Named on the 1911 ship list and on Fannie's headstone",60:"From Hillel's headstone. Depends on Hillel being Goldie's father"};
 // estimated years, used only where a record is missing
-const EST={20:[1863,1930],22:[1860,1915],23:[0,1943],28:[1865,1930],29:[1866,0],30:[1844,0],31:[1873,1926],34:[1840,1905],46:[1835,1900],48:[1824,1890],50:[1830,1895],52:[0,1908],53:[0,1913],54:[1840,1905],58:[0,1925],60:[1815,1880],72:[1800,1865],73:[1804,1865],104:[1815,1880],105:[1819,1885],106:[1815,1880],107:[1819,1885],148:[1768,0],149:[0,1846],296:[1727,0],301:[1740,1800],594:[1700,1765],595:[1704,1770]};
+const EST={20:[1863,1930],22:[1860,1915],23:[0,1943],28:[1865,1930],29:[1866,0],30:[1844,0],31:[1873,1926],34:[1840,1905],46:[1835,1900],48:[1824,1890],50:[1830,1895],54:[1840,1905],58:[0,1925],60:[1815,1880],72:[1800,1865],73:[1804,1865],104:[1815,1880],105:[1819,1885],106:[1815,1880],107:[1819,1885],148:[1768,0],149:[0,1846],296:[1727,0],301:[1740,1800],594:[1700,1765],595:[1704,1770]};
 // places: longitude, latitude, name, wide-view region
 const PL={nh:[-72.93,41.31,"New Haven","ne"],hart:[-72.67,41.77,"Hartford","ne"],ham:[-72.9,41.42,"Hamden","ne"],newton:[-71.21,42.32,"Newton","ne"],walt:[-71.25,42.39,"Waltham","ne"],saug:[-71.02,42.47,"Saugus","ne"],lynn:[-70.94,42.47,"Lynn","ne"],bost:[-71.05,42.35,"Boston","ne"],dev:[-71.62,42.55,"Camp Devens","ne"],need:[-71.24,42.28,"Needham","ne"],nyc:[-74,40.71,"New York","ne"],
 frank:[8.355,49.534,"Frankenthal","rh"],ell:[8.26,49.461,"Ellerstadt","rh"],fried:[8.21,49.43,"Friedelsheim","rh"],duerk:[8.166,49.461,"Bad Dürkheim","rh"],bad:[8.1,48.6,"Baden","rh"],bay:[11.42,48.92,"Bavaria","rh"],de:[10.3,50.6,"Germany","rh"],ant:[4.4,51.22,"Antwerp","an"],
-emp:[29,52.9,"Russian Empire","ru"],lit:[23.9,55.2,"Lithuania","ru"],vil:[25.28,54.69,"Vilna area","ru"],warsaw:[21.01,52.23,"Warsaw","ru"],kyiv:[30.52,50.45,"Kyiv","ru"],bila:[30.1,49.8,"Bila Tserkva","ru"],bial:[23.16,53.13,"Bialystok","ru"]};
+emp:[29,52.9,"Russian Empire","ru"],lit:[23.9,55.2,"Lithuania","ru"],leb:[26.7,54.32,"Lebedevo","ru"],warsaw:[21.01,52.23,"Warsaw","ru"],kyiv:[30.52,50.45,"Kyiv","ru"],bila:[30.1,49.8,"Bila Tserkva","ru"],bial:[23.16,53.13,"Bialystok","ru"]};
 const REG={ne:"New England",rh:"The Rhineland",ru:"Russian Empire",an:"Antwerp"};
 // journeys: year of arrival, place, note, 1 if the place or year is inferred
 const J={
@@ -211,22 +270,22 @@ const J={
 12:[[1898,"bost"],[1900,"walt"],[1919,"bost","At school"],[1923,"walt"]],
 13:[[1900,"newton"],[1929,"walt"]],
 14:[[1892,"warsaw","By his own account. His brother's papers say Bialystok"],[1904,"nyc","By his own account. The 1920 census suggests 1913"],[1920,"lynn"],[1921,"saug","Opened Young's Market"]],
-15:[[1898,"vil"],[1912,"lynn","Year from the 1920 census. First home unknown",1],[1921,"saug"]],
+15:[[1898,"leb","Sarah Schreider, almost certainly her sister, came from this town",1],[1912,"lynn","Year from the 1920 census. First home unknown",1],[1921,"saug"]],
 16:[[1868,"emp"],[1889,"nh","Year from the census. A furniture merchant"]],
 17:[[1868,"emp"],[1890,"nh","Year from the census"]],
 18:[[1877,"nh"]],
 19:[[1879,"hart"],[1908,"nh","Mayer & Loeb, grocers"]],
 20:[[1863,"kyiv","Where Morris was born",1]],
 22:[[1860,"bila","Where his wife was living in 1910",1]],
-23:[[1864,"bila","Named here on a 1910 passenger list",1],[1912,"nh"]],
+23:[[1864,"bila","Named here on a 1910 passenger list",1],[1911.54,"nyc","Landed 16 July on the President Grant with her youngest, Samuel, 11"],[1911.62,"nh","Bound for her son Nathan at 434 Congress Avenue"]],
 24:[[1852,"emp"],[1891,"bost"],[1896,"walt"],[1922,"bost"]],
 25:[[1858,"emp"],[1891,"bost"],[1896,"walt"],[1922,"bost"]],
 26:[[1870,"lit"],[1895,"bost"],[1899,"newton","Dealt in scrap iron"],[1946,"walt"]],
 27:[[1869,"lit"],[1894,"newton","Year from the 1900 census"]],
 28:[[1865,"warsaw","Where Morris was born",1]],
 29:[[1866,"warsaw","Where Morris was born",1],[1944,"bost","Died here. Crossing date unknown",1]],
-30:[[1844,"vil","Where Goldie was born",1],[1918,"bost","Died in Everett or Boston. Crossing date unknown",1]],
-31:[[1873,"vil","Where Goldie was born",1]],
+30:[[1844,"leb","His daughter Sarah's home until 1914",1],[1913,"bost","In Chelsea or Everett by 1914",1]],
+31:[[1873,"leb","Where Goldie was probably born",1]],
 34:[[1840,"emp","Where Mollie was born",1]],
 36:[[1830,"duerk"],[1851,"nh","Cleared to emigrate in 1849. In New Haven by 1872",1]],
 37:[[1843,"frank"],[1873,"nyc","Married Louis. Her crossing date is unknown",1],[1874,"nh"]],
@@ -235,8 +294,8 @@ const J={
 46:[[1835,"emp","Where Goldie was born",1]],
 48:[[1824,"emp","Where Moses was born",1]],
 50:[[1830,"emp","Where Fanny was born",1]],
-52:[[1845,"emp"],[1898,"newton","Year from the 1900 census"]],
-53:[[1845,"emp"],[1898,"newton","Year from the 1900 census"]],
+52:[[1845,"emp"],[1898,"newton","Year from the 1900 census"],[1908,"bost","Died at 149 Paris Street, East Boston"]],
+53:[[1845,"emp"],[1898,"newton","Year from the 1900 census"],[1910,"bost","With Max and Annie in East Boston"]],
 54:[[1840,"lit","Where Ethel was born",1]],
 58:[[1851,"bial","Living here before he left. Born in “Selwe”, perhaps Zelva",1],[1911,"ant","Boarded the Marquette, 2 November"],[1911.88,"lynn","Landed in Boston on 16 November, bound for his son's home here"]],
 72:[[1800,"duerk","A merchant here in 1849"]],
@@ -264,8 +323,9 @@ const CAP=[
 [1891,"1891, Boston","Moses and Fanny Tankel land with two daughters.",[24,25]],
 [1895,"1895, Boston","Philip Shriberg lands in October. He will deal in scrap iron in Newton.",[26]],
 [1904,"1904, New York","Morris Young arrives from Warsaw. By his own account he is 12.",[14]],
-[1911,"1911, Antwerp","Rabbi Shlomo Janowsky, 60, boards the Marquette with two grandsons, bound for his son in Lynn.",[58]],
-[1912,"1912, America","Morris Teverosky, Edith Wixman and her mother Goldie all remember this as the year they came.",[10,11,23]],
+[1911.54,"July 1911, New York","Goldie Wixman lands with her youngest, Samuel, 11. They are headed for her son Nathan in New Haven.",[23]],
+[1911.84,"November 1911, Antwerp","Rabbi Shlomo Janowsky, 60, boards the Marquette with two grandsons, bound for his son in Lynn.",[58]],
+[1912,"1912, America","Morris Teverosky and Edith Wixman both remember this as the year they came.",[10,11]],
 [1920,"1920, New Haven","Morris and Edith marry. The next year he takes a two-dollar bill, altered to look like a ten, home to show her.",[10,11]],
 [1924,"1924, Newton","Louis Tankel, a pharmacist, marries Amy Shriberg.",[12,13]],
 [1928,"1928, New Haven","Leo Cohen marries Irma Mayer, joining the Russian line to the German one.",[8,9]],
@@ -452,6 +512,33 @@ function tick(t){
 const kick=()=>{if(W&&!raf)raf=requestAnimationFrame(tick)};
 function shift(){tr={t0:performance.now(),from:new Map(ids.map(n=>[n,{...M.get(n)}]))};last=performance.now();calm=0;kick()}
 
+// ---------- brothers and sisters. key: whose siblings. name, years, line, grade (u uncertain, f new)
+const SIB={
+4:[["Herbert","","Marvin's younger brother, known as Herbie."]],
+5:[["Lillian Shaw","about 1920 to 2003","Born in New York. The other three were born in Connecticut. She later lived in Hamden."],["George","1923 to 1943","The only boy. He died 17 days before he turned 20. The cause isn't known yet."],["Rosalind","","Also recorded as Rose and Roslyn."]],
+6:[["Charles, “Chuck”","1925 to 1956","A pharmacist like his father and Sidney, and a violinist. Married Carol Goldmeer. He died at 30. The cause isn't known yet."],["Florence","","Sidney's sister."]],
+7:[["Eliot Young","1920 to 2002","A cardiologist who taught at Harvard. As a ham radio operator he was W1JUP."],["Arnold Young","1923 to 2004","Joined the Army in 1943, then managed stores in Lynn and Saugus. He later lived in Brooklyn with his wife Beverly. Both are buried at Riverside Cemetery in Saddle Brook, New Jersey.","f"]],
+8:[["Charles, “Charlie”","1893 to 1965","Sold furniture beside Leo at New Haven Furniture Company."],["Ida Lee","1895 to 1973","Married Samuel Leibovitz. The family later went by Lee."],["Nellie Rosen","1896 to 1996","Lived to 99. Her husband James founded Grand Light and Supply. Their daughter Joan Kemler became Connecticut's first woman state treasurer in 1986."],["Frank","1899 to 1982","An optometrist in New Haven."],["Jacob","1901 to 1902","Lived just under nine months."]],
+9:[["Helen Mayer","1904 to 1982","Married Herman Rosenfeld, and was later Helen Franford. She was a dress buyer for a local store."]],
+10:[["None proved yet","","The best lead is Jennie Grossman, born 1883. Her father was also a Joseph Teverofsky.","u"]],
+11:[["Nathan Wixman","about 1886 to 1965","A New Haven grocer. His mother was headed for his address when she landed in 1911."],["Solomon Wicksman","1889 to 1969","An insurance agent. Social Security lists a death in August 1969 with the same 10 April birthday."],["Minnie Sohn","born about 1897","Married the grocer Jacob Sohn in 1917."],["Samuel Wixman","1900 to after 1950","Yale student, college teacher, poultry rancher, and the man in <i>Wixman v. United States</i>. His story is below.","f"]],
+12:[["Minnie","born 1886","At 13 she was already working in a woolen factory. Married Louis Siegel in 1911."],["Sarah Yanofsky","about 1888 to 1975","Worked at the Waltham watch factory. She and her husband Benjamin helped found Temple Beth Hillel in Mattapan."],["Etta, later Ethel Morss","about 1893 to 1977","A saleswoman. Leonard looked after her affairs later in life."],["Leonard","1900 to 1979","Electrician, then locksmith. Married Ceil Levitman in 1926."]],
+13:[["Rose Flaxer","1894 to 1976","Married Morris Flaxer in 1917 and lived in Lynn."],["Anna Leavitt","1896 to 1952","Married Abraham Leavitt and lived in Brighton."],["Jacob","1902 to 1921","William's twin. Killed in a car accident at 18."],["William","1902 to 1986","Jacob's twin. Ran an auto parts business with his wife Jane."],["Dora, or Doris","born about 1905","Married Leon Pinstein, then Hiram Goldberg."],["Samuel","1907 to 1976","A pharmacist. His son Larry became a leading researcher on children's speech at the University of Wisconsin."],["Sadie and an earlier Jacob","","Two babies who died, in 1899 and about 1901.","u"]],
+14:[["Lena Goldberg","about 1897 to 1982","Married Benjamin Goldberg in 1919 and raised three children in Lynn."],["David Young","born 1901","Came on the Marquette in 1911 with his grandfather, the rabbi. He was still using the name Gitkes in 1942."],["Harry Young","born 1902","Worked in Morris's store. Probably the Chaim Gitkes on the same ship."]],
+15:[["Sarah Stein","born in the 1890s","Came from Lebedevo on the Marquette in July 1914 to join her father, H. Schreider, in Chelsea. Goldie's 1964 death notice names her.","f"],["Eva Cole","born 1900","Probably a sister. She is named beside Sarah in Goldie's death notice, and bought property with Goldie in 1928.","u"],["Jacob Schreider","1885 to 1961","Probably a half-brother. Hillel's son, and a clothing merchant in Wakefield.","u"],["Emma Young","born about 1890","Probably a half-sister. Her father was a Hillel Schreider. In 1913 she married Morris Young's uncle.","u"]],
+18:[["Joseph Mayer","1875 to 1908","The eldest."],["Daisy Mayer","born about 1882","A clerk on Chapel Street, and maid of honor when Edward married Sadie."],["Mary Mayer","born about 1884","The youngest."]],
+19:[["Albert Loeb","1885 to 1955","Went into the grocery business with her husband Edward."]],
+22:[["Salomon Wixman","living in 1911","Stayed in Bila Tserkva. Goldie named him as her brother-in-law when she sailed.","f"]],
+24:[["Max Tankle","born about 1870","Bought land in Waltham with Moses in 1896. A 1901 deed calls them brothers."]],
+26:[["Harry Shriberg","about 1865 to 1947","The eldest. His headstone calls him son of Pesach, as Philip's does. He married Dina Needle, the sister of Philip's wife Ethel.","f"],["Samuel Sriberg","about 1874 to 1953","Spelled it Sriberg. His headstone names Pesach too.","f"],["Israel Shriberg","about 1877 to 1966","Boarded with Philip in Newton in 1899. His death notice names his sister Anna.","f"],["Max Shriberg","about 1882 to 1958","A house painter. His 1912 marriage record names his parents, Peter and Ida."],["Annie Kleven","1886 to 1970","Married Morris Klivansky in 1907. The family became Kleven. Her headstone calls her daughter of Pesach."]],
+27:[["Dina Shriberg","about 1860 to 1923","Also called Annie. She married Philip's brother Harry. Her headstone and Ethel's name the same father, Yisrael Yosef.","f"]],
+29:[["Israel Janowsky","","The rabbi was headed for his house in Lynn in 1911."],["Julius Young","born about 1872","Settled in Lynn and married Henrietta Bauman in 1899. That record gives his mother as Chie."],["Morris Young, born Moses","","Married Emma Schreider in 1913. His record gives his mother as Esther Vinegar."],["Isaac Young","","Named in Fannie's 1944 death notice. He may be the same man as Israel.","u"]],
+36:[["Nathan Mayer","1831 to 1906","Possibly a brother. A Chicago merchant from the same German town.","u"]],
+37:[["Henriette Weil","1840 to 1899","The eldest. Died in Mannheim."],["Elisa Weil","1841 to 1916","Stayed in Frankenthal."],["Twelve half-brothers and half-sisters","1845 to 1862","Their father remarried, to Theresa's sister. August, Robert and Johanna also came to the New Haven area."]],
+75:[["Joseph Goldschmidt","1799 to 1855","Married Maria Anna Eberstadt in 1827."],["Jeanette","born 1801","Registered as Hanna."],["Henriette","1815 to 1869","Married Abraham Weil after Theresa died."],["Ten more","","Named in Frankenthal's records. Four are less certain.","u"]]
+};
+const sibs=n=>`<ul class="sib">${SIB[n].map(s=>`<li><b>${s[0]}</b>${s[1]?`<span>${s[1]}</span>`:""}<small>${s[3]==="u"?"<em>Uncertain</em> ":s[3]==="f"?"<em>New</em> ":""}${s[2]}</small></li>`).join("")}</ul>`;
+
 // ---------- page furniture
 const ICON={play:'<svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg>',stop:'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
 const miles=()=>{const L=[];let c=0;for(const n of ids){const p=T.get(n);if(n<4||year<p.y0||year>p.y1||root>1&&!under(root,n))continue;c++;const w=at(n,year),j=J[n];if(w&&w.pl&&!p.e0&&!j[w.hop][3]&&year<=(yr(p.d)||j[j.length-1][0]+1))L.push(w.ll)}let m=0;for(let i=0;i<L.length;i++)for(let k=i+1;k<L.length;k++)m=Math.max(m,d3.geoDistance(L[i],L[k])*3959);return[c,m]};
@@ -483,12 +570,14 @@ function card(){
  if(sel>1)dl.push(["Link",p.c==="f"?`New, December 2026. ${NEW[sel]}.`:p.c==="u"?"Still uncertain":"Supported by records"]);
  if(p.miss)dl.push(["Missing",p.miss]);if(p.next)dl.push(["Next record",p.next]);if(!p.next&&sel>3&&!up(sel).length)dl.push(["Parents","Not found yet"]);
  if(dl.length)h.push(`<dl>${dl.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join("")}</dl>`);
+ if(SIB[sel])h.push(`<h3 class="sibh">Brothers and sisters</h3>${sibs(sel)}`);
  if(sel>1)h.push(`<div class="path"><b>Line to Sam</b>${[...line(sel)].map(n=>`<button data-s="${n}"${n===sel?" disabled":""}>${n===1?"Sam":T.get(n).name}</button>`).join("<em>→</em>")}</div>`);
  c.innerHTML=h.join("")}
 function show(v){if(v===view)return;view=v;if(v!=="map")stop();tabs();if(v==="map"){setProj();settle(.05,20)}try{history.replaceState(null,"","#"+v)}catch{}shift()}
 function pick(n){sel=n===sel?0:n;if(sel&&!under(root,sel)){root=1;chips();layTree();layTime();shift()}if(view==="map"){stop();if(sel&&year<T.get(sel).y0){seek(Math.min(NOW,T.get(sel).y0+1))}hud()}card();calm=0;kick()}
 
 $("cols").innerHTML=[4,5,6,7].map(b=>`<div><h3><i class="d" style="background:var(--c${b})"></i>${T.get(b).name}</h3>${ids.filter(n=>under(b,n)).map(n=>`<button data-s="${n}" data-j="1">${T.get(n).name}<span>${years(T.get(n))}</span></button>`).join("")}</div>`).join("");
+$("fam").innerHTML=[4,5,6,7].map(b=>`<div><h3><i class="d" style="background:var(--c${b})"></i>${T.get(b).name.replace(/ (Leon|Joseph|A\.) /," ")}'s side</h3>${ids.filter(n=>under(b,n)&&SIB[n]).map(n=>`<details${n===b?" open":""}><summary>${T.get(n).name}</summary>${sibs(n)}</details>`).join("")}</div>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.v)show(d.v);if(d.r){root=+d.r;if(sel&&!under(root,sel))sel=0;chips();card();layTree();layTime();hud();shift()}
  if(d.c){manual=manual===d.c?"":d.c;cams();calm=0;last=performance.now();kick()}
