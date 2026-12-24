@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Cohen's family tree</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Three hundred years of one family, as a tree, a timeline and a map that plays.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141210,#f4efe9);--dim:light-dark(#6b625c,#a79c94);--line:light-dark(#e3ded8,#2e2420);
+--c4:light-dark(#2457c5,#5a8ff5);--c5:light-dark(#e8590c,#ea7030);--c6:light-dark(#0ca678,#1fae86);--c7:light-dark(#c2255c,#c43a8a);--big:"Sofia Sans Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0}
+.band{padding-inline:max(16px,4vw)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+i.d{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+h1{font-size:clamp(30px,5.4vw,46px)}
+.tabs{display:flex;gap:4px;background:light-dark(#f1ede8,#221a16);border-radius:26px;padding:4px}
+.tabs button{min-height:44px;padding:0 22px;border-radius:22px;font-weight:600;transition:background .25s,color .25s}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none;margin:8px calc(-1*max(16px,4vw)) 6px;padding-inline:max(16px,4vw)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;flex:none;color:var(--dim)}
+.chips [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
+@media(max-width:600px){.tabs{width:100%}.tabs button{flex:1;text-align:center;padding:0}}
+</style>
+<header class="band"><div class="wrap">
+<div class="top"><h1>Sam Cohen's family tree</h1>
+<div class="tabs" id="tabs"><button data-v="tree">Tree</button><button data-v="time">Time</button><button data-v="map">Map</button></div></div>
+<div class="chips" id="chips"></div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px}
+.stage{position:relative;overflow:hidden;margin-inline:calc(-1*max(16px,4vw));height:620px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.hud{color:#f4efe9;opacity:0;pointer-events:none;transition:opacity .5s}
+.map .hud{opacity:1}.map .hud button,.map .hud input{pointer-events:auto}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#120d0bd9,#120d0b00);opacity:0;transition:opacity .5s;pointer-events:none}.stage.map::before{opacity:1}
+.yr{position:absolute;left:16px;top:14px}
+.yr b{display:block;font:800 clamp(76px,21vw,132px)/.8 var(--big);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.yr span{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:#cbbfb5}
+.cams{position:absolute;right:10px;top:8px;display:grid;justify-items:end}
+.cams button{min-height:40px;padding:0 8px;font-size:14px;color:#cbbfb5}
+.cams [aria-pressed=true]{color:#fff;font-weight:600}
+.low{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(#120d0b00,#120d0be6 45%)}
+.say{min-height:76px;display:flex;flex-direction:column;justify-content:flex-end;max-width:52ch;line-height:1.35;margin-bottom:10px;transition:opacity .4s}
+.say b{font-family:var(--big);font-weight:800;font-size:21px;line-height:1.2}
+.play{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+#go{width:52px;height:52px;border-radius:50%;background:#f4efe9;color:#120d0b;display:grid;place-items:center}
+#go svg{width:20px;height:20px;fill:currentColor}
+.scrub{position:relative;height:52px}
+.scrub svg{position:absolute;inset:0 0 16px;width:100%;height:36px;overflow:visible}
+.scrub p{position:absolute;inset:auto 0 -3px;margin:0;display:flex;justify-content:space-between;font-size:13px;line-height:1;color:#a79c94}
+#year{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:none}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:44px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #120d0b}
+#year::-moz-range-thumb{width:4px;height:44px;border:0;border-radius:2px;background:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--dim);margin:12px 0 18px}
+.key span{display:flex;align-items:center;gap:7px}
+.key svg{width:26px;height:14px;flex:none}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 320px}.stage{margin-inline:0;height:680px;border-radius:12px}.yr{left:24px;top:22px}.low{padding:60px 24px 18px}.key{grid-column:1}}
+.card{border-top:3px solid var(--bc,var(--ink));padding:16px 0 28px}
+.card h2{font-size:32px}
+.card .rel{margin:6px 0 0;color:var(--dim)}
+dl{margin:16px 0 0;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 12px;font-size:15px}
+dt{color:var(--dim)}dd{margin:0}
+.trip{list-style:none;margin:0;padding:0}
+.trip li{position:relative;padding:0 0 10px 16px;line-height:1.35}
+.trip li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--bc)}
+.trip li:not(:last-child)::after{content:"";position:absolute;left:3px;top:15px;bottom:-4px;width:1px;background:var(--bc);opacity:.5}
+.trip small{display:block;font-size:13.5px;color:var(--dim)}
+.path{margin:14px 0 0;font-size:15px;line-height:1.2}
+.path b{display:block;font-weight:400;color:var(--dim);margin-bottom:4px}
+.path button{padding:7px 0;border-bottom:1px solid var(--line)}
+.path button[disabled]{font-weight:600;border-color:var(--ink);cursor:default}
+.path em{font-style:normal;color:var(--dim);margin:0 6px}
+@media(min-width:940px){.card{grid-row:1/3;grid-column:2}}
+</style>
+<main class="band"><div class="wrap grid">
+<section class="stage" id="stage">
+<canvas id="cv" role="img" aria-label="Sam's ancestors as moving dots. Every name, with dates, is also listed below."></canvas>
+<div class="yr hud"><b id="yr"></b><span id="stat"></span></div>
+<div class="cams hud" id="cams"><button data-c="rhine">Rhineland</button><button data-c="wide">Atlantic</button><button data-c="ne">New England</button></div>
+<div class="low hud"><div class="say" id="say" aria-live="polite"></div>
+<div class="play"><button id="go" aria-label="Play the years"></button><div class="scrub"><svg id="hist" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="1729" max="2026" step="1" aria-label="Year"><p><span>1729</span><span>1800</span><span>1850</span><span>1900</span><span>1950</span><span>Today</span></p></div></div></div>
+</section>
+<aside class="card" id="card" aria-live="polite"></aside>
+<div class="key" id="key"></div>
+</div></main>
+
+<style>
+.index{border-top:3px solid var(--ink);padding-block:28px 12px}
+.index h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:26px 32px}
+.cols h3{font-size:21px;display:flex;align-items:center;gap:9px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cols button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:9px 0;font-size:15px;line-height:1.3;border-bottom:1px solid var(--line)}
+.cols button span{color:var(--dim);font-size:14px;text-align:end;flex:none}
+.cols button:hover{background:light-dark(#f7f4f0,#1e1613)}
+footer.band{padding-block:22px 40px;font-size:14px;color:var(--dim)}
+footer p{max-width:72ch;margin:0 0 8px}
+</style>
+<section class="band index"><div class="wrap">
+<h2>Everyone, by grandparent</h2>
+<div class="cols" id="cols"></div>
+</div></section>
+<footer class="band"><div class="wrap">
+<p>Names, dates and places come from Sam's family file of 22 December 2026, Alex's shared tree and graves guide, and the research notes of 24 December 2026. “Uncertain” means the link rests on one weak or compiled source. Dates for Scott and Gail are left off.</p>
+<p>On the map, crossings are drawn as arcs, not real shipping routes. Where a birthplace is unknown, a parent is placed where their child was born, and “Russian Empire” marks a region with no known town. Missing birth and death years are estimated from the next generation; they fade out in Time. Scott and Gail start from their parents' towns.</p>
+<p>Coastlines, borders and rivers: Natural Earth.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+// ---------- the family. Person n has father 2n and mother 2n+1 (Ahnentafel numbers).
+// n, name, born, birthplace, died, place of death, certainty (s supported, u uncertain, f new), missing piece, next record
+const P=[
+[1,"Sam Cohen","","","","","s"],
+[2,"Scott","","","","","s"],
+[3,"Gail","","","","","s"],
+[4,"Marvin Leon Cohen","1929","Connecticut","16 Feb 2024","","s"],
+[5,"Dorothy Teverosky","about 1933","Connecticut","30 Jan 2021","","s"],
+[6,"Sidney Joseph Tankel","24 Oct 1927","Massachusetts","15 Aug 2017","","s"],
+[7,"Eleanor A. Young","8 Dec 1931","Massachusetts","12 Apr 2024","","s"],
+[8,"Leo Cohen","16 Jan 1903","New Haven","3 Sep 1961","New Haven","s"],
+[9,"Irma A. Mayer","3 Jun 1907","New Haven","15 Mar 2000","New Haven","s"],
+[10,"Morris Teverosky","14 Mar 1893","Kyiv","18 Feb 1960","","s","His mother has no name yet.","Marriage return, New Haven, 17 Apr 1920"],
+[11,"Edith Wixman","18 Apr 1894","Russian Empire","4 Nov 1969","","s","Which Goldie Wixman was her mother is unsettled.","Goldie's death return of 24 Dec 1943, with its informant"],
+[12,"Louis P. Tankel","1898","Boston","2 Jul 1970","","s"],
+[13,"Amy Shriberg","1900","Massachusetts","13 Apr 1987","","s"],
+[14,"Morris Young","15 Apr 1892","Warsaw","31 Aug 1963","","s"],
+[15,"Goldie Schreider","12 Apr 1898","Vilna area, now Lithuania","26 Jul 1964","","s"],
+[16,"Samuel S. Cohen","about 1868","Russian Empire","24 Oct 1942","New Haven","s","Neither parent is named.","Death certificate, New Haven, 24 Oct 1942"],
+[17,"Mollie Kolinsky","about 1868","Russian Empire","27 Aug 1923","New Haven","s","Her mother, and her father's surname.","Death certificate, New Haven, 27 Aug 1923"],
+[18,"Edward R. Mayer","17 Jun 1877","New Haven","7 Aug 1945","New Haven","s"],
+[19,"Sadie M. Loeb","20 Nov 1879","Connecticut","2 Mar 1959","New Haven","s"],
+[20,"Joseph HaLevi","","","","","s"],
+[22,"Moshe Aaron Wixman","","","","","s"],
+[23,"Goldie Wixman","about 1864","Russian Empire","","","s"],
+[24,"Moses Tankel","about 1852","Russian Empire","about 2 Mar 1934","","s","His mother has no name yet.","Death return, about 2 Mar 1934"],
+[25,"Fanny Yaffe","Sept 1858","Russian Empire","about 11 Jan 1928","","s","Her mother has no name yet.","Death return, about 11 Jan 1928"],
+[26,"Philip Shriberg","12 Nov 1870","Lithuania","29 Dec 1946","Waltham","s"],
+[27,"Ethel Needleman","about 1869","Lithuania","15 Sep 1934","Newton","s","Her mother has no name yet.","Probate file 209625, Middlesex"],
+[28,"Louis Gitkes","","","","","s","Neither parent is named.","Bialystok births, about 1892–1902"],
+[29,"Fannie Janowsky","","","24 Mar 1944","Boston","s","Her mother. Two records give Chie and Esther Vinegar.","Death certificate, Boston, 24 Mar 1944"],
+[30,"Hillel “Harry” Schreider","","","10 Sep 1918","","s","His wife's name, which is what ties Goldie to him.","Original 1918 death return, Everett or Boston"],
+[31,"Ida Brutner","","","","","s","Neither parent is named.","Her own death record, town unknown"],
+[34,"Avraham Yitzchak","","","","","u"],
+[36,"Louis August Mayer","24 Mar 1830","Bad Dürkheim","6 Dec 1915","New Haven","s"],
+[37,"Minna Weil","22 Dec 1843","Frankenthal","23 Feb 1914","New Haven","s"],
+[38,"Charles Loeb","about 1851","Baden","before 1897","","s"],
+[39,"Helena Loeb","Mar 1853","Bavaria","17 Mar 1935","New Haven","s"],
+[46,"David","","","","","u"],
+[48,"Natan Nata Tankel","","","","","f"],
+[50,"Yehuda Leib Yaffe","","","","","f"],
+[52,"Harry Pesach Shriberg","May 1845","Russian Empire","","","s","Whether Boston deaths of 1908 and 1913 are his and Ida's.","Philip Shriberg's marriage or death return"],
+[53,"Ida Kroop","Apr 1845","Russian Empire","","","s","Whether Boston deaths of 1908 and 1913 are hers and Harry's.","Philip Shriberg's marriage or death return"],
+[54,"Yisrael Yosef Needle","","","","","f"],
+[58,"Rabbi Shlomo Janowsky","about 1851","","","","f"],
+[60,"Eliezer HaKohen Schreider","","","","","f"],
+[72,"Joseph Mayer","","","","","s"],
+[73,"Sybilla Schmitt","","","","","s"],
+[74,"Abraham Weil","11 Jun 1812","Ellerstadt","14 Oct 1890","Frankenthal","s"],
+[75,"Theresa Goldschmidt","about 1804","Frankenthal","1 Oct 1844","Frankenthal","s"],
+[104,"Harris Shriberg","","","","","u"],
+[105,"Ethel","","","","","u"],
+[106,"Samuel Kroop","","","","","u"],
+[107,"Leah","","","","","u"],
+[148,"Abraham Weil senior","","","1830","Ellerstadt","s"],
+[149,"Sara Löb","about 1777","","","","s"],
+[150,"Eduard Goldschmidt","about 1768","Baden","14 Sep 1847","Frankenthal","s"],
+[151,"Karoline Berlenburg","about 1771","","11 Mar 1856","Frankenthal","s"],
+[296,"Seckel Weil","","","before 1798","","u","Everything here rests on one compiled tree.","Ellerstadt death act no. 18, 13 July 1830"],
+[297,"Regina Rachel Ensel","1729","","1805","","u","Everything here rests on one compiled tree.","Ellerstadt death act no. 18, 13 July 1830"],
+[300,"Lazarus Goldschmitt","about 1730","","1811","","s"],
+[301,"Henriette","","","before 1847","","s"],
+[594,"Enzel Feitel","","Friedelsheim family","","","u"],
+[595,"Schönle","","Friedelsheim family","","","u"]
+];
+const NEW={48:"From the Hebrew on Moses Tankel's Woburn headstone",50:"From Fanny's headstone. Her birth name was unknown before then",54:"From Ethel Shriberg's headstone at Beth David",58:"Named on the 1911 ship list and on Fannie's headstone",60:"From Hillel's headstone. Depends on Hillel being Goldie's father"};
+// estimated years, used only where a record is missing
+const EST={20:[1863,1930],22:[1860,1915],23:[0,1943],28:[1865,1930],29:[1866,0],30:[1844,0],31:[1873,1926],34:[1840,1905],46:[1835,1900],48:[1824,1890],50:[1830,1895],52:[0,1908],53:[0,1913],54:[1840,1905],58:[0,1925],60:[1815,1880],72:[1800,1865],73:[1804,1865],104:[1815,1880],105:[1819,1885],106:[1815,1880],107:[1819,1885],148:[1768,0],149:[0,1846],296:[1727,0],301:[1740,1800],594:[1700,1765],595:[1704,1770]};
+// places: longitude, latitude, name, wide-view region
+const PL={nh:[-72.93,41.31,"New Haven","ne"],hart:[-72.67,41.77,"Hartford","ne"],ham:[-72.9,41.42,"Hamden","ne"],newton:[-71.21,42.32,"Newton","ne"],walt:[-71.25,42.39,"Waltham","ne"],saug:[-71.02,42.47,"Saugus","ne"],lynn:[-70.94,42.47,"Lynn","ne"],bost:[-71.05,42.35,"Boston","ne"],dev:[-71.62,42.55,"Camp Devens","ne"],need:[-71.24,42.28,"Needham","ne"],nyc:[-74,40.71,"New York","ne"],
+frank:[8.355,49.534,"Frankenthal","rh"],ell:[8.26,49.461,"Ellerstadt","rh"],fried:[8.21,49.43,"Friedelsheim","rh"],duerk:[8.166,49.461,"Bad Dürkheim","rh"],bad:[8.1,48.6,"Baden","rh"],bay:[11.42,48.92,"Bavaria","rh"],de:[10.3,50.6,"Germany","rh"],ant:[4.4,51.22,"Antwerp","an"],
+emp:[29,52.9,"Russian Empire","ru"],lit:[23.9,55.2,"Lithuania","ru"],vil:[25.28,54.69,"Vilna area","ru"],warsaw:[21.01,52.23,"Warsaw","ru"],kyiv:[30.52,50.45,"Kyiv","ru"],bila:[30.1,49.8,"Bila Tserkva","ru"],bial:[23.16,53.13,"Bialystok","ru"]};
+const REG={ne:"New England",rh:"The Rhineland",ru:"Russian Empire",an:"Antwerp"};
+// journeys: year of arrival, place, note, 1 if the place or year is inferred
+const J={
+1:[[2025.6,"need"]],2:[[2010,"nh"],[2025.4,"need"]],3:[[2010,"newton"],[2025.4,"need"]],
+4:[[1929,"nh"],[1955,"de","Army posting, some time in the 1950s",1],[1957,"nh","",1]],
+5:[[1933,"nh"],[1955,"de","With Marvin",1],[1957,"nh","",1]],
+6:[[1927,"walt"],[1962,"newton"]],
+7:[[1931,"saug","Young's Market"],[1956,"walt","Married Sidney",1],[1962,"newton"]],
+8:[[1903,"nh"],[1935,"ham"],[1936,"nh"]],
+9:[[1907,"nh"],[1935,"ham"],[1936,"nh"],[1968,"ham","Married Harry Galer"],[1980,"nh"]],
+10:[[1893,"kyiv"],[1912,"nh","Came over in 1912 or 1913. First home unknown",1],[1918,"dev","A soldier here when he became a citizen"],[1920,"nh","Married Edith"]],
+11:[[1894,"bila","Her mother's town. Edith's own birthplace isn't confirmed",1],[1912,"nyc","Arrival year she gave in 1930. City not confirmed",1],[1920,"nh","Married Morris"]],
+12:[[1898,"bost"],[1900,"walt"],[1919,"bost","At school"],[1923,"walt"]],
+13:[[1900,"newton"],[1929,"walt"]],
+14:[[1892,"warsaw","By his own account. His brother's papers say Bialystok"],[1904,"nyc","By his own account. The 1920 census suggests 1913"],[1920,"lynn"],[1921,"saug","Opened Young's Market"]],
+15:[[1898,"vil"],[1912,"lynn","Year from the 1920 census. First home unknown",1],[1921,"saug"]],
+16:[[1868,"emp"],[1889,"nh","Year from the census. A furniture merchant"]],
+17:[[1868,"emp"],[1890,"nh","Year from the census"]],
+18:[[1877,"nh"]],
+19:[[1879,"hart"],[1908,"nh","Mayer & Loeb, grocers"]],
+20:[[1863,"kyiv","Where Morris was born",1]],
+22:[[1860,"bila","Where his wife was living in 1910",1]],
+23:[[1864,"bila","Named here on a 1910 passenger list",1],[1912,"nh"]],
+24:[[1852,"emp"],[1891,"bost"],[1896,"walt"],[1922,"bost"]],
+25:[[1858,"emp"],[1891,"bost"],[1896,"walt"],[1922,"bost"]],
+26:[[1870,"lit"],[1895,"bost"],[1899,"newton","Dealt in scrap iron"],[1946,"walt"]],
+27:[[1869,"lit"],[1894,"newton","Year from the 1900 census"]],
+28:[[1865,"warsaw","Where Morris was born",1]],
+29:[[1866,"warsaw","Where Morris was born",1],[1944,"bost","Died here. Crossing date unknown",1]],
+30:[[1844,"vil","Where Goldie was born",1],[1918,"bost","Died in Everett or Boston. Crossing date unknown",1]],
+31:[[1873,"vil","Where Goldie was born",1]],
+34:[[1840,"emp","Where Mollie was born",1]],
+36:[[1830,"duerk"],[1851,"nh","Cleared to emigrate in 1849. In New Haven by 1872",1]],
+37:[[1843,"frank"],[1873,"nyc","Married Louis. Her crossing date is unknown",1],[1874,"nh"]],
+38:[[1851,"bad"],[1879,"hart","Here by 1880",1]],
+39:[[1853,"bay"],[1869,"hart","Came over between 1868 and 1870"],[1908,"nh","",1]],
+46:[[1835,"emp","Where Goldie was born",1]],
+48:[[1824,"emp","Where Moses was born",1]],
+50:[[1830,"emp","Where Fanny was born",1]],
+52:[[1845,"emp"],[1898,"newton","Year from the 1900 census"]],
+53:[[1845,"emp"],[1898,"newton","Year from the 1900 census"]],
+54:[[1840,"lit","Where Ethel was born",1]],
+58:[[1851,"bial","Living here before he left. Born in “Selwe”, perhaps Zelva",1],[1911,"ant","Boarded the Marquette, 2 November"],[1911.88,"lynn","Landed in Boston on 16 November, bound for his son's home here"]],
+72:[[1800,"duerk","A merchant here in 1849"]],
+73:[[1804,"duerk","Where Louis was born",1]],
+74:[[1812,"ell"],[1843,"frank"]],
+75:[[1804,"frank"],[1839,"ell","Married Abraham"],[1843,"frank"]],
+104:[[1815,"emp","Where Harry was born",1]],105:[[1819,"emp","Where Harry was born",1]],
+106:[[1815,"emp","Where Ida was born",1]],107:[[1819,"emp","Where Ida was born",1]],
+148:[[1768,"ell"]],149:[[1777,"ell","Where Abraham was born",1]],
+150:[[1768,"bad"],[1791,"frank","Head of the Jewish community"]],
+151:[[1771,"frank","Living here by 1801",1]],
+296:[[1727,"ell","",1]],297:[[1729,"ell","",1]],
+300:[[1730,"bad","Where Eduard was born",1],[1785,"frank","A goldsmith"]],
+301:[[1740,"bad","Where Eduard was born",1]],
+594:[[1700,"fried","",1]],595:[[1704,"fried","",1]]
+};
+const CAP=[
+[1729,"1729, Ellerstadt","Regina Rachel Ensel is born. Hers is the earliest birth year on the tree.",[297]],
+[1785,"1785, Frankenthal","Lazarus Goldschmitt, a goldsmith, is named in a letter from the town's Jewish residents.",[300]],
+[1798,"1798, Frankenthal","Eduard Goldschmidt, known as Herz, gives a speech as the town raises a liberty tree.",[150]],
+[1839,"1839, Ellerstadt","Abraham Weil marries Theresa Goldschmidt.",[74,75]],
+[1849,"1849, Bad Dürkheim","A notice says Ludwig Mayer will emigrate with his father's consent. It fits Louis, then 19.",[36]],
+[1873,"1873, New York","Louis Mayer marries Minna Weil. They were born ten miles apart in Germany.",[36,37]],
+[1889,"1889, New Haven","By his census answers, Samuel S. Cohen arrives from the Russian Empire. He goes on to sell furniture.",[16]],
+[1891,"1891, Boston","Moses and Fanny Tankel land with two daughters.",[24,25]],
+[1895,"1895, Boston","Philip Shriberg lands in October. He will deal in scrap iron in Newton.",[26]],
+[1904,"1904, New York","Morris Young arrives from Warsaw. By his own account he is 12.",[14]],
+[1911,"1911, Antwerp","Rabbi Shlomo Janowsky, 60, boards the Marquette with two grandsons, bound for his son in Lynn.",[58]],
+[1912,"1912, America","Morris Teverosky, Edith Wixman and her mother Goldie all remember this as the year they came.",[10,11,23]],
+[1920,"1920, New Haven","Morris and Edith marry. The next year he takes a two-dollar bill, altered to look like a ten, home to show her.",[10,11]],
+[1924,"1924, Newton","Louis Tankel, a pharmacist, marries Amy Shriberg.",[12,13]],
+[1928,"1928, New Haven","Leo Cohen marries Irma Mayer, joining the Russian line to the German one.",[8,9]],
+[1954,"1954, New Haven","Marvin Cohen marries Dorothy Teverosky.",[4,5]],
+[1955,"1950s, Germany","The Army posts Marvin to the country his great-grandparents left. Dorothy goes too.",[4,5]],
+[1956,"About 1956, Massachusetts","Sidney Tankel marries Eleanor Young.",[6,7]],
+[2026,"Today, Needham","Scott and Gail bring all four lines together. Sam and Alex grew up here.",[1,2,3]]
+];
+
+// ---------- helpers
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const T=new Map(P.map(p=>[p[0],{n:p[0],name:p[1],b:p[2],bp:p[3],d:p[4],dp:p[5],c:p[6],miss:p[7],next:p[8]}]));
+const ids=[...T.keys()],gen=n=>Math.floor(Math.log2(n)),up=n=>[2*n,2*n+1].filter(k=>T.has(k));
+const under=(r,n)=>gen(n)>=gen(r)&&(n>>(gen(n)-gen(r)))===r,branch=n=>gen(n)<2?0:n>>(gen(n)-2);
+const yr=s=>+(s.match(/\d{4}/)||[0])[0],ca=s=>s?(/about/.test(s)?"c. ":/before/.test(s)?"before ":"")+yr(s):"";
+const years=p=>p.b&&p.d?`${ca(p.b)}–${ca(p.d)}`:p.b?`b. ${ca(p.b)}`:p.d?`d. ${ca(p.d)}`:"";
+const NOW=2026;
+for(const p of T.values()){const e=EST[p.n]||[0,0];p.y0=yr(p.b)||e[0]||NOW;p.y1=yr(p.d)||e[1]||NOW;p.e0=!yr(p.b)&&p.n>3;p.e1=!yr(p.d)&&p.n>3;if(p.n<4){p.y0=p.n>1?2010:2025;p.y1=9999}}
+const rel=n=>{const g=gen(n),m=n%2;if(!g)return"The centre of the tree";const w=m?"mother":"father";
+ const r=g===1?w:g===2?"grand"+w:(g>3?`${g-2}× `:"")+"great-grand"+w;return`Sam's ${r}${g>2?", through "+T.get(branch(n)).name:""}`};
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t)))})`;
+const INK=rgb("#120d0b"),SEA="#1f1815",LAND="#43372f",EDGE="#6a5a4f",LITE=rgb("#f4efe9"),NIGHT={0:LITE,4:rgb("#5a8ff5"),5:rgb("#ea7030"),6:rgb("#1fae86"),7:rgb("#c43a8a")};
+let page={};
+const probe=document.createElement("i");probe.style.display="none";document.body.append(probe);
+const hex=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0,3).map(Number)};
+const theme=()=>{page={bg:hex("--bg"),ink:hex("--ink"),dim:hex("--dim"),0:hex("--ink"),4:hex("--c4"),5:hex("--c5"),6:hex("--c6"),7:hex("--c7")}};
+
+// ---------- state
+const cv=$("cv"),g=cv.getContext("2d"),stage=$("stage");
+let W=0,H=0,view="map",root=1,sel=0,year=1912,playing=false,geo=null,manual="",capi=-1,dwell=0,raf=0,last=0,tr=null,calm=0,pulse=0;
+const va={tree:1,time:0,map:0};
+const M=new Map(ids.map(n=>[n,{x1:0,y1:0,x2:0,y2:0,w:0,a:0,f0:0,f1:0}])),phys=new Map(ids.map(n=>[n,{ox:0,oy:0,r:0,a:0,new:1}]));
+const cam={lon:-22,lat:47,k:Math.log(300)};
+const line=n=>{const s=new Set;for(;n>=1;n>>=1)s.add(n);return s};
+const hot=()=>playing||dwell>0?new Set(capi>=0?CAP[capi][3]:[]):sel?line(sel):new Set(capi>=0&&view==="map"?CAP[capi][3]:[]);
+
+// ---------- tree layout
+let TL=null,KL=null;
+function layTree(){
+ const r=root,base=gen(r),vis=ids.filter(n=>under(r,n)),max=Math.max(1,...vis.map(n=>gen(n)-base)),out=new Map();
+ const w=n=>{const k=up(n);return k.length?k.reduce((s,x)=>s+w(x),0):.6+3/Math.max(1,gen(n)-base)};
+ const put=(n,a0,a1)=>{const k=up(n),d=gen(n)-base,a=(a0+a1)/2;let s=a0;const tot=k.reduce((q,x)=>q+w(x),0);
+  for(const x of k){const e=s+(a1-a0)*w(x)/tot;put(x,s,e);s=e}const q=d?Math.pow(d/max,.8):0;out.set(n,[Math.cos(a)*q,Math.sin(a)*q])};
+ const k=up(r),f=k.length?w(k[0])/k.reduce((s,x)=>s+w(x),0):1,st=Math.PI-f*Math.PI;put(r,st,st+2*Math.PI);
+ const q=[...out.values()],X=q.map(o=>o[0]),Y=q.map(o=>o[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+ const px=W<560?48:112,py=40;let sx=(W-2*px)/Math.max(.2,x1-x0),sy=(H-2*py)/Math.max(.2,y1-y0);sx=Math.min(sx,sy*1.5);sy=Math.min(sy,sx*1.8);
+ TL=new Map([...out].map(([n,p])=>[n,[W/2+sx*(p[0]-(x0+x1)/2),H/2+sy*(p[1]-(y0+y1)/2)]]))}
+// ---------- lifelines layout
+function layTime(){
+ const order=[];const walk=n=>{if(!T.has(n))return;walk(2*n);order.push(n);walk(2*n+1)};walk(root);
+ const lo=Math.floor((Math.min(...order.map(n=>T.get(n).y0))-4)/10)*10,L=14,R=W<560?92:150,x=y=>L+(Math.min(y,NOW)-lo)/(NOW-lo)*(W-L-R),h=(H-64)/order.length;
+ KL={x,lo,h,row:new Map(order.map((n,i)=>[n,24+h*(i+.5)]))}}
+// ---------- where someone is in a given year
+const BUL=new Map();ids.forEach((n,i)=>BUL.set(n,-13+(i*7)%19));
+const far=(a,b)=>d3.geoDistance(a,b)>.1;
+const HOPS=new Map();
+for(const n of ids){const j=J[n]||[],h=[];for(let i=1;i<j.length;i++){const a=PL[j[i-1][1]],b=PL[j[i][1]],big=far(a,b),f=d3.geoInterpolate(a.slice(0,2),b.slice(0,2)),pts=[];
+  for(let k=0;k<=36;k++){const t=k/36,p=f(t);pts.push([p[0],p[1]+(big?BUL.get(n):0)*Math.sin(Math.PI*t)])}
+  h.push({t1:j[i][0],t0:Math.max(j[i-1][0],j[i][0]-(big?(j[i][0]>1950?.75:2.6):.9)),pts,big,q:j[i][3]})}HOPS.set(n,h)}
+function at(n,y){const j=J[n];if(!j)return null;const h=HOPS.get(n);let k=0;while(k<h.length&&y>=h[k].t1)k++;
+ if(k<h.length&&y>h[k].t0){const t=(y-h[k].t0)/(h[k].t1-h[k].t0),e=t*t*(3-2*t),f=e*36,i=Math.min(35,Math.floor(f)),a=h[k].pts[i],b=h[k].pts[i+1];return{ll:[lerp(a[0],b[0],f-i),lerp(a[1],b[1],f-i)],hop:k,t:e}}
+ return{ll:PL[j[k][1]].slice(0,2),pl:j[k][1],hop:k}}
+// ---------- camera
+const CAMS={rhine:[8.24,49.1,1.5],wide:[-23,46,80],ne:[-71.95,41.95,2.75]};
+const KEY=[[1729,"rhine"],[1841,"rhine"],[1847,"wide"],[1913,"wide"],[1918,"ne"],[1954.2,"ne"],[1954.6,"wide"],[1955.1,"wide"],[1956,"ne"],[2026,"ne"]];
+const mid=()=>H*(W<560?.5:.48);
+const sc=s=>Math.log(Math.min(W*.92,(H-190)*1.5)/(2*Math.sin(s*Math.PI/360)));
+function aim(){const c=k=>{const q=CAMS[k];return[q[0],q[1],sc(q[2])]};if(manual&&manual!=="free")return c(manual);if(manual)return null;
+ let i=0;while(i<KEY.length-2&&year>=KEY[i+1][0])i++;const a=KEY[i],b=KEY[i+1],t=ease(cl((year-a[0])/(b[0]-a[0]))),p=c(a[1]),q=c(b[1]);return p.map((v,k)=>lerp(v,q[k],t))}
+const proj=d3.geoOrthographic().precision(.6),path=d3.geoPath(proj,g);
+const setProj=()=>proj.rotate([-cam.lon,-cam.lat]).scale(Math.exp(cam.k)*lerp(.55,1,ease(va.map))).translate([W/2,mid()]).clipExtent([[-30,-30],[W+30,H+30]]);
+const px=ll=>{const r=proj.scale(),l=(ll[0]-cam.lon)*Math.PI/180,p=ll[1]*Math.PI/180,p0=cam.lat*Math.PI/180;return[W/2+r*Math.cos(p)*Math.sin(l),mid()-r*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l))]};
+
+// ---------- moving the dots on the map
+function settle(dt,n=1){let mv=0;
+ const act=[],k=1-Math.exp(-dt*7),dotR=W<560?6.2:7;
+ for(const id of ids){const q=phys.get(id),p=T.get(id),w=at(id,year),born=year>=p.y0-.01&&w,dead=year>p.y1,ok=under(root,id)||id<4&&root===1;
+  const r=!born?0:dead?3.1:id===1?dotR+3:w.t!==undefined?dotR+1:dotR,a=!born?0:(dead?.55:1)*(ok?1:.12);
+  if(q.new&&born){q.ox=(id*37%11)-5;q.oy=(id*53%13)-6;q.new=0}if(!born)q.new=1;
+  mv+=Math.abs(r-q.r);q.r+=(r-q.r)*k;q.a+=(a-q.a)*k;
+  if(born){const t=px(w.ll);q.tx=t[0];q.ty=t[1];q.w=w;act.push(q);const o=q.ox*(1-k),v=q.oy*(1-k);q.sx=q.ox;q.sy=q.oy;q.ox=o;q.oy=v}else if(q.w){const t=px(q.w.ll);q.tx=t[0];q.ty=t[1]}}
+ for(let it=0;it<3*n;it++)for(let i=0;i<act.length;i++){const a=act[i];for(let j=i+1;j<act.length;j++){const b=act[j];let dx=b.tx+b.ox-a.tx-a.ox,dy=b.ty+b.oy-a.ty-a.oy,d=Math.hypot(dx,dy)||.01,m=a.r+b.r+1.6-d;
+   if(m>0){dx=dx/d*m*.32;dy=dy/d*m*.32;a.ox-=dx;a.oy-=dy;b.ox+=dx;b.oy+=dy}}}
+ for(const q of act)mv+=Math.abs(q.ox-q.sx)+Math.abs(q.oy-q.sy);return mv}
+
+function target(n){
+ const p=T.get(n),vis=under(root,n);
+ if(view==="tree"){const q=TL.get(n)||TL.get(root),d=Math.max(0,gen(n)-gen(root)),r=vis?(d?Math.max(4,7-d*.5):9):0;return{x1:q[0],y1:q[1],x2:q[0],y2:q[1],w:2*r,a:vis?1:0,f0:0,f1:0}}
+ if(view==="time"){const y=KL.row.get(n);if(!y)return{...M.get(n),a:0,w:0};const a=n<4?NOW:p.y0,b=n<4?NOW:p.y1;return{x1:KL.x(a),y1:y,x2:KL.x(b),y2:y,w:n<4?Math.min(12,KL.h*1.3):cl(KL.h*.56,3.4,11),a:1,f0:p.e0?1:0,f1:p.e1?1:0}}
+ const q=phys.get(n);if(q.tx===undefined)return{x1:W/2,y1:H+20,x2:W/2,y2:H+20,w:0,a:0,f0:0,f1:0};const x=q.tx+q.ox,y=q.ty+q.oy;return{x1:x,y1:y,x2:x,y2:y,w:2*q.r,a:q.a,f0:0,f1:0}}
+
+// ---------- drawing
+const col=(n)=>mix(page[branch(n)],NIGHT[branch(n)],va.map);
+function globe(){
+ const a=ease(va.map);g.globalAlpha=a;const R=proj.scale();
+ g.fillStyle="#f4efe90d";g.beginPath();g.arc(W/2,mid(),R+10,0,7);g.fill();
+ g.fillStyle=SEA;g.beginPath();g.arc(W/2,mid(),R,0,7);g.fill();
+ if(!geo)return;
+ const near=R>Math.max(W/2/.08,H/2/.048),ne=near&&cam.lon<-60,rh=R>3500&&cam.lon>-10;
+ if(R<3500){g.strokeStyle="#f4efe912";g.lineWidth=1;g.beginPath();path(d3.geoGraticule10());g.stroke()}
+ g.fillStyle=LAND;g.beginPath();path(ne?geo.n:geo.w);g.fill();
+ g.strokeStyle=EDGE;g.lineWidth=.8;g.beginPath();path(rh?geo.bl:ne?geo.st:geo.b);g.stroke();
+ if(rh){g.strokeStyle="#7d9aa0";g.lineWidth=2;g.beginPath();path(geo.riv);g.stroke()}
+}
+function arcs(){
+ const on=hot(),a=ease(va.map);g.lineCap="round";
+ for(const n of ids){const q=phys.get(n);if(year<T.get(n).y0)continue;const w=at(n,year);if(!w)continue;const dim=under(root,n)||root===1?1:.1;
+  HOPS.get(n).forEach((h,i)=>{if(i>w.hop||i===w.hop&&w.t===undefined)return;const live=i===w.hop,end=live?w.t*36:36;
+   g.strokeStyle=col(n);g.setLineDash(h.q&&h.big?[2,5]:[]);g.lineWidth=on.has(n)?2.6:h.big?1.4:1;g.globalAlpha=a*dim*(on.has(n)?.95:h.big?.42:.2);
+   g.beginPath();for(let k=0;k<=end;k++){const p=px(h.pts[k]);k?g.lineTo(...p):g.moveTo(...p)}if(live)g.lineTo(...px(w.ll));g.stroke();
+   if(live&&h.big){g.setLineDash([]);for(let k=0;k<9;k++){const e=end-k*.9;if(e<1)break;const p=px(h.pts[Math.floor(e)]),r=px(h.pts[Math.floor(e)-1]);g.globalAlpha=a*dim*(1-k/9)*.9;g.lineWidth=7*(1-k/9)+1;g.beginPath();g.moveTo(...p);g.lineTo(...r);g.stroke()}}})}
+ g.setLineDash([]);g.globalAlpha=1}
+function links(){
+ const on=hot();
+ if(va.tree>.01)for(const n of ids){if(n===root||!under(root,n))continue;const m=M.get(n),q=M.get(n>>1);g.strokeStyle=col(n);g.globalAlpha=va.tree*(on.has(n)?1:.5)*Math.min(m.a,q.a);g.lineWidth=on.has(n)?3:1.2;g.setLineDash(T.get(n).c==="u"?[3,4]:[]);
+  g.beginPath();g.moveTo((q.x1+q.x2)/2,(q.y1+q.y2)/2);g.lineTo((m.x1+m.x2)/2,(m.y1+m.y2)/2);g.stroke()}
+ g.setLineDash([]);
+ if(va.time>.01&&KL)for(const n of ids){if(n===root||!KL.row.has(n))continue;const c=n>>1,m=M.get(n),q=M.get(c),x=KL.x(c<4?NOW:T.get(c).y0);g.strokeStyle=col(n);g.globalAlpha=va.time*va.time*(on.has(n)?.95:.32);g.lineWidth=on.has(n)?2:1;
+  g.beginPath();if(x>m.x2)g.moveTo(m.x2,m.y1);else g.moveTo(x,m.y1);g.lineTo(x,m.y1);g.lineTo(x,q.y1);g.stroke()}
+ g.globalAlpha=1}
+function axis(){if(va.time<.01||!KL)return;g.globalAlpha=va.time;g.font='500 13px "Instrument Sans",system-ui,sans-serif';g.textAlign="center";
+ const st=(NOW-KL.lo)>180?50:25;for(let y=Math.ceil(KL.lo/st)*st;y<=NOW;y+=st){const x=KL.x(y);g.strokeStyle=mix(page.bg,page.ink,.1);g.lineWidth=1;g.beginPath();g.moveTo(x,14);g.lineTo(x,H-34);g.stroke();g.fillStyle=mix(page.dim,page.dim,0);g.fillText(y,Math.max(x,18),H-14)}
+ g.textAlign="left";g.globalAlpha=1}
+function marks(){
+ const on=hot(),bg=mix(page.bg,INK,va.map),now=performance.now();
+ const seq=[...ids].sort((a,b)=>(on.has(a)-on.has(b))||b-a);
+ for(const n of seq){const m=M.get(n);if(m.a<.01||m.w<.3)continue;const p=T.get(n),c=col(n),z=m.w*(on.has(n)&&view!=="time"?1.18:1),len=m.x2-m.x1;g.globalAlpha=m.a*(sel&&view==="time"&&!on.has(n)?.25:1);g.lineCap="round";
+  const hollow=p.c==="u"&&m.w>7&&len<2;
+  const draw=(w,s)=>{g.strokeStyle=s;g.lineWidth=w;g.beginPath();g.moveTo(m.x1,m.y1);g.lineTo(m.x2+.01,m.y2);g.stroke()};
+  if(len<2)draw(z+3,bg);
+  if(len>6&&(m.f0>.05||m.f1>.05)){const q=g.createLinearGradient(m.x1,0,m.x2,0),t=c.slice(4,-1);q.addColorStop(0,`rgba(${t},${1-m.f0*.92})`);q.addColorStop(.38,c);q.addColorStop(.62,c);q.addColorStop(1,`rgba(${t},${1-m.f1*.92})`);g.lineCap="butt";draw(z,q)}
+  else draw(z,c);
+  if(hollow)draw(z-4,bg);
+  if(p.c==="f"&&len<2&&m.w>6){g.strokeStyle=c;g.lineWidth=1.3;g.beginPath();g.arc(m.x1,m.y1,z/2+3.2,0,7);g.stroke()}
+  if(view==="map"&&on.has(n)&&pulse>now&&len<2){const t=1-(pulse-now)/1500;g.globalAlpha=(1-t)*.9*m.a;g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(m.x1,m.y1,z/2+t*30,0,7);g.stroke()}}
+ g.globalAlpha=1}
+let boxes=[];
+function text(s,x,y,a,bold,c,bg){g.globalAlpha=a;g.font=`${bold?600:500} 13px "Instrument Sans",system-ui,sans-serif`;g.lineJoin="round";g.lineWidth=4;g.strokeStyle=bg;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);g.globalAlpha=1}
+function labels(){
+ const A=tr?0:1;if(!A&&view!=="map")return;const on=hot(),bg=mix(page.bg,INK,va.map),fg=mix(page.ink,LITE,va.map),done=[];boxes=[];
+ const hit=(b,q)=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1];
+ const wide=(s,b)=>{g.font=`${b?600:500} 13px "Instrument Sans",system-ui,sans-serif`;return g.measureText(s).width+2};
+ if(view==="map"){if(va.map<.9)return;
+  const wv=proj.scale()<2500,by=new Map();
+  for(const n of ids){const q=phys.get(n);if(q.r<1||!q.w||!q.w.pl)continue;const k=wv?PL[q.w.pl][3]:q.w.pl;let o=by.get(k);if(!o)by.set(k,o={x:0,y0:1e9,y1:-1e9,c:0});const x=q.tx+q.ox,y=q.ty+q.oy;o.x+=x;o.c++;o.y0=Math.min(o.y0,y-q.r);o.y1=Math.max(o.y1,y+q.r)}
+  const dots=ids.map(n=>[M.get(n),n]).filter(([m])=>m.w>2&&m.a>.2).map(([m,n])=>[m.x1-m.w/2,m.y1-m.w/2,m.x1+m.w/2,m.y1+m.w/2,n]);
+  const nm=playing||dwell>0||!sel?(capi>=0&&Math.abs(year-CAP[capi][0])<6?CAP[capi][3]:[]):[sel];
+  for(const n of nm){const m=M.get(n);if(m.w<2||m.a<.2)continue;const s=T.get(n).name,w=wide(s,1);let best=null,cost=1e9;
+   for(const[x,y]of[[m.x1+12,m.y1-8],[m.x1-12-w,m.y1-8],[m.x1-w/2,m.y1-28],[m.x1-w/2,m.y1+12],[m.x1+8,m.y1-26],[m.x1-8-w,m.y1-26],[m.x1+8,m.y1+12],[m.x1-8-w,m.y1+12],[m.x1-w/2,m.y1-46],[m.x1-w/2,m.y1+30]]){const X=cl(x,6,W-w-6),b=[X,y,X+w,y+16],k=dots.filter(q=>q[4]!==n&&hit(b,q)).length+done.filter(q=>hit(b,q)).length*40+Math.abs(X-x)*.2;if(k<cost){cost=k;best=b}}
+   if(best){done.push(best);text(s,best[0],best[1]+12,1,1,"#fff",bg)}}
+  for(const[k,o]of[...by].sort((a,b)=>b[1].c-a[1].c)){const s=wv?REG[k]:PL[k][2],w=wide(s),x=cl(o.x/o.c-w/2,6,W-w-6);for(const y of[o.y1+4,o.y0-20]){const b=[x,y,x+w,y+16];if(y<110&&x<W*.66||y>H-120||done.some(q=>hit(b,q))||dots.filter(q=>hit(b,q)).length>1)continue;done.push(b);text(s,x,y+12,.85,0,"#d9cdc3",bg);break}}
+  if(proj.scale()>3500&&cam.lon>-10){const r=px([8.13,48.83]);if(r[1]<H-150)text("Rhine",r[0]-44,r[1],.8,0,"#9db7bc",bg)}
+  return}
+ const vis=ids.filter(n=>under(root,n)),rank=n=>n===root?0:n===sel?1:on.has(n)?2:up(n).length?4+gen(n):3.5+gen(n);vis.sort((a,b)=>rank(a)-rank(b));
+ if(view==="time"){for(const n of vis){const m=M.get(n),s=T.get(n).name,w=wide(s,on.has(n));for(const x of[m.x2+m.w/2+5,m.x1-m.w/2-5-w]){const b=[x,m.y1-7,x+w,m.y1+8];if(x<2||x+w>W-1)continue;if(done.some(q=>hit(b,q))||vis.some(k=>{const q=M.get(k);return k!==n&&q.y1>b[1]+2&&q.y1<b[3]-2&&q.x2>x-2&&q.x1<x+w+2}))continue;done.push(b);boxes.push([...b,n]);text(s,x,m.y1+4.5,1,on.has(n),fg,bg);break}}return}
+ const box=vis.map(n=>{const m=M.get(n),z=m.w/2+2;return[m.x1-z,m.y1-z,m.x1+z,m.y1+z,n]});
+ const seg=vis.filter(n=>n!==root).map(n=>{const o=M.get(n),q=M.get(n>>1);return[q.x1,q.y1,o.x1,o.y1,on.has(n)?1.1:.3]});
+ const cross=(b,[x1,y1,x2,y2])=>{let t0=0,t1=1;const dx=x2-x1,dy=y2-y1;for(const[p,q]of[[-dx,x1-b[0]],[dx,b[2]-x1],[-dy,y1-b[1]],[dy,b[3]-y1]]){if(!p){if(q<0)return false}else{const r=q/p;if(p<0)t0=Math.max(t0,r);else t1=Math.min(t1,r)}}return t0<t1};
+ const o0=M.get(root);
+ for(const n of vis){const o=M.get(n),main=n===sel||n===root,w=wide(T.get(n).name,on.has(n)),z=o.w/2+(T.get(n).c==="f"?9:6),h=15,q=M.get(n>>1)||o0,L0=Math.hypot(o.x1-q.x1,o.y1-q.y1)||1,c=n===root?0:(o.x1-o0.x1)/(Math.hypot(o.x1-o0.x1,o.y1-o0.y1)||1),s=n===root?1:(o.y1-o0.y1)/(Math.hypot(o.x1-o0.x1,o.y1-o0.y1)||1);
+  const R=[o.x1+z,o.y1-h/2],L=[o.x1-z-w,o.y1-h/2],U=[o.x1-w/2,o.y1-z-h],D=[o.x1-w/2,o.y1+z-1],UR=[o.x1+4,o.y1-z-h+3],UL=[o.x1-w-4,o.y1-z-h+3],DR=[o.x1+4,o.y1+z-3],DL=[o.x1-w-4,o.y1+z-3];
+  const side=c>=0?[R,s<0?UR:DR,s<0?U:D,s<0?DR:UR,s<0?D:U,L]:[L,s<0?UL:DL,s<0?U:D,s<0?DL:UL,s<0?D:U,R],ord=n===root?[D,U,DR,DL,UR,UL,R,L]:Math.abs(c)<.35?[s<0?U:D,...side]:side;
+  let best=null,cost=1e9;for(let[x,y]of ord){if(main){x=cl(x,2,W-w-2);y=cl(y,1,H-h-1)}else if(x<1||x+w>W-1||y<0||y+h>H)continue;
+   const b=[x,y,x+w,y+h],k=done.filter(q=>hit(b,q)).length*30+box.filter(q=>q[4]!==n&&hit(b,q)).length*10+seg.reduce((t,q)=>t+(cross(b,q)?q[4]:0),0);if(k<cost){cost=k;best=b}if(!k)break}
+  if(!best||cost>=2&&!main)continue;done.push(best);boxes.push([...best,n]);text(T.get(n).name,best[0]+1,best[1]+12,1,on.has(n),fg,bg)}
+}
+function paint(){
+ g.globalAlpha=1;g.fillStyle=mix(page.bg,INK,ease(va.map));g.fillRect(0,0,W,H);
+ if(va.map>.01){setProj();globe();arcs()}axis();links();marks();labels()}
+
+// ---------- the clock
+const SPEED=[[1840,34],[1886,13],[1911,3.4],[1912,.65],[1914,3.4],[1930,6],[1953,12],[1957.2,1.1],[2010,26],[2027,5]];
+const speed=y=>SPEED.find(s=>y<s[0])[1];
+function tick(t){
+ raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;let busy=false;
+ for(const k in va){const to=view===k?1:0,d=to-va[k];if(Math.abs(d)>.002){va[k]+=Math.sign(d)*Math.min(Math.abs(d),still?1:dt/.85);busy=true}else va[k]=to}
+ if(playing){busy=true;if(dwell>0)dwell-=dt;else{const nx=CAP[capi+1],y=Math.min(NOW,year+speed(year)*dt);if(nx&&y>=nx[0]){year=nx[0];capi++;dwell=2.1;pulse=t+1500;say()}else year=y;if(year>=NOW&&dwell<=0)stop();hud()}}
+ if(view==="map"||va.map>.01){const c=aim();if(c){const k=still?1:1-Math.exp(-dt*(playing?4.5:3.6));const d=Math.abs(c[0]-cam.lon)+Math.abs(c[1]-cam.lat)+Math.abs(c[2]-cam.k)*20;cam.lon=lerp(cam.lon,c[0],k);cam.lat=lerp(cam.lat,c[1],k);cam.k=lerp(cam.k,c[2],k);if(d>.02)busy=true}
+  setProj();const mv=settle(dt);calm=mv<2.5?calm+1:0;if(calm<40)busy=true;if(pulse>t)busy=true}
+ if(tr){const e=(t-tr.t0)/1000;let all=true;for(const n of ids){const k=still?1:cl((e-gen(n)*.045)/.95);if(k<1)all=false;const q=target(n),f=tr.from.get(n),m=M.get(n),s=ease(k);for(const i in q)m[i]=lerp(f[i],q[i],s)}if(all)tr=null;busy=true}
+ else if(view==="map")for(const n of ids)Object.assign(M.get(n),target(n));
+ paint();if(busy)kick()}
+const kick=()=>{if(W&&!raf)raf=requestAnimationFrame(tick)};
+function shift(){tr={t0:performance.now(),from:new Map(ids.map(n=>[n,{...M.get(n)}]))};last=performance.now();calm=0;kick()}
+
+// ---------- page furniture
+const ICON={play:'<svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg>',stop:'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
+const miles=()=>{const L=[];let c=0;for(const n of ids){const p=T.get(n);if(n<4||year<p.y0||year>p.y1||root>1&&!under(root,n))continue;c++;const w=at(n,year),j=J[n];if(w&&w.pl&&!p.e0&&!j[w.hop][3]&&year<=(yr(p.d)||j[j.length-1][0]+1))L.push(w.ll)}let m=0;for(let i=0;i<L.length;i++)for(let k=i+1;k<L.length;k++)m=Math.max(m,d3.geoDistance(L[i],L[k])*3959);return[c,m]};
+function hud(){$("say").style.opacity=playing&&capi>=0&&year-CAP[capi][0]>14?0:1;const[c,m]=miles(),y=Math.floor(year+.001);$("yr").textContent=y>=NOW?"Today":y;$("year").value=y;$("year").setAttribute("aria-valuetext",String(y));
+ const r=m>1000?Math.round(m/100)*100:m>100?Math.round(m/10)*10:Math.round(m);
+ $("stat").innerHTML=y>=NOW?"Four lines, one place":`About ${c} ${c===1?"ancestor":"ancestors"} living${m>1?`,<br>recorded homes up to<br>${r.toLocaleString("en-US")} miles apart`:""}`;hist()}
+function say(){const c=CAP[capi];$("say").innerHTML=c?`<b>${c[1]}</b><span>${c[2]}</span>`:""}
+const seek=y=>{year=+y;capi=-1;CAP.forEach((c,i)=>{if(c[0]<=year+.001)capi=i});dwell=0;say();hud();calm=0;kick()};
+let HB=null;
+function hist(){const s=$("hist"),w=298,mx=30;
+ if(!HB||HB.r!==root){const lay=[4,5,6,7].map(b=>{const a=[];for(let y=1729;y<=NOW;y++)a.push(ids.filter(n=>n>3&&branch(n)===b&&(root===1||under(root,n))&&T.get(n).y0<=y&&T.get(n).y1>=y).length);return a});
+  const top=Math.max(...lay[0].map((_,i)=>lay.reduce((q,l)=>q+l[i],0)));let base=lay[0].map(()=>0),o="";
+  lay.forEach((l,k)=>{const nx=base.map((b,i)=>b+l[i]);o+=`<path fill="rgb(${NIGHT[k+4]})" d="M0 ${36-base[0]/top*34}${nx.map((v,i)=>`L${i} ${(36-v/top*34).toFixed(1)}`).join("")}L297 36${base.map((v,i)=>`L${i} ${(36-v/top*34).toFixed(1)}`).reverse().join("")}Z"/>`;base=nx});
+  s.setAttribute("viewBox","0 0 297 36");s.innerHTML=`<g opacity=".32">${o}</g><clipPath id="cp"><rect id="cr" height="40" y="-2"/></clipPath><g clip-path="url(#cp)">${o}</g>`;HB={r:root}}
+ $("cr").setAttribute("width",Math.max(0,year-1729))}
+function stop(){playing=false;$("go").innerHTML=ICON.play;$("go").setAttribute("aria-label","Play the years")}
+function play(){if(year>=NOW||year===1912&&!play.used){year=1729;capi=-1}play.used=1;manual="";sel=0;card();cams();if(capi<0){capi=0;dwell=2.4;say()}playing=true;hud();pulse=performance.now()+1500;$("go").innerHTML=ICON.stop;$("go").setAttribute("aria-label","Pause");last=performance.now();calm=0;kick()}
+const cams=()=>document.querySelectorAll("#cams button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===manual));
+function tabs(){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));stage.classList.toggle("map",view==="map");
+ const dot='<circle cx="20" cy="7" r="4.5" fill="currentColor"/>',ln=(d="")=>`<path d="M0 7H15" stroke="currentColor" stroke-width="1.5" ${d}/>`,ho='<circle cx="20" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>',nw='<circle cx="19" cy="7" r="3" fill="currentColor"/><circle cx="19" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/>',K=(s,t)=>`<span><svg viewBox="0 0 26 14">${s}</svg>${t}</span>`;
+ $("key").innerHTML=view==="tree"?K(ln()+dot,"Supported by records")+K(ln('stroke-dasharray="3 3"')+ho,"Still uncertain")+K(nw,"New, December 2026"):view==="time"?K('<rect y="4" width="26" height="6" rx="3" fill="currentColor"/>',"One life, birth to death")+K('<defs><linearGradient id="fa"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><rect y="4" width="26" height="6" fill="url(#fa)"/>',"Fades where a date is estimated"):K(dot,"Living")+K('<circle cx="19" cy="7" r="2.4" fill="currentColor" opacity=".6"/>',"Has died")+K('<path d="M1 11Q13 -2 25 11" fill="none" stroke="currentColor" stroke-width="1.6"/>',"Move, dated by a record")+K('<path d="M1 11Q13 -2 25 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 4"/>',"Move, date or place inferred")}
+function chips(){$("chips").innerHTML=[1,4,5,6,7].map(r=>`<button data-r="${r}" aria-pressed="${r===root}">${r>1?`<i class="d" style="background:var(--c${r})"></i>`:""}${r>1?T.get(r).name.replace(/ (Leon|Joseph|A\.) /," "):"Everyone"}</button>`).join("")}
+function card(){
+ const c=$("card");if(!sel){c.style.setProperty("--bc","var(--ink)");c.innerHTML=`<h2>60 ancestors, 300 years</h2><p class="rel">Tap any dot to see who it is, where they lived and the line that connects them to Sam. Press play on the map to watch the family cross the ocean and close the distance.</p>`;return}
+ const p=T.get(sel),h=[],dl=[],at2=(d,l)=>[d,l].filter(Boolean).join(", ");c.style.setProperty("--bc",branch(sel)?`var(--c${branch(sel)})`:"var(--ink)");
+ h.push(`<h2>${p.name}</h2><p class="rel">${rel(sel)}</p>`);
+ if(p.b||p.bp)dl.push([p.b?"Born":"From",at2(p.b,p.bp)]);if(p.d)dl.push(["Died",at2(p.d,p.dp)]);
+ if(sel>3)dl.push(["Places",J[sel]?`<ol class="trip">${J[sel].map((s,i)=>`<li>${!i&&!yr(p.b)?"":(s[3]?"about ":"")+Math.floor(s[0])+", "}${PL[s[1]][2]}${s[2]?`<small>${s[2]}</small>`:""}</li>`).join("")}</ol>`:"None known, so not on the map"]);
+ if(sel>1)dl.push(["Link",p.c==="f"?`New, December 2026. ${NEW[sel]}.`:p.c==="u"?"Still uncertain":"Supported by records"]);
+ if(p.miss)dl.push(["Missing",p.miss]);if(p.next)dl.push(["Next record",p.next]);if(!p.next&&sel>3&&!up(sel).length)dl.push(["Parents","Not found yet"]);
+ if(dl.length)h.push(`<dl>${dl.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join("")}</dl>`);
+ if(sel>1)h.push(`<div class="path"><b>Line to Sam</b>${[...line(sel)].map(n=>`<button data-s="${n}"${n===sel?" disabled":""}>${n===1?"Sam":T.get(n).name}</button>`).join("<em>→</em>")}</div>`);
+ c.innerHTML=h.join("")}
+function show(v){if(v===view)return;view=v;if(v!=="map")stop();tabs();if(v==="map"){setProj();settle(.05,20)}try{history.replaceState(null,"","#"+v)}catch{}shift()}
+function pick(n){sel=n===sel?0:n;if(sel&&!under(root,sel)){root=1;chips();layTree();layTime();shift()}if(view==="map"){stop();if(sel&&year<T.get(sel).y0){seek(Math.min(NOW,T.get(sel).y0+1))}hud()}card();calm=0;kick()}
+
+$("cols").innerHTML=[4,5,6,7].map(b=>`<div><h3><i class="d" style="background:var(--c${b})"></i>${T.get(b).name}</h3>${ids.filter(n=>under(b,n)).map(n=>`<button data-s="${n}" data-j="1">${T.get(n).name}<span>${years(T.get(n))}</span></button>`).join("")}</div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.v)show(d.v);if(d.r){root=+d.r;if(sel&&!under(root,sel))sel=0;chips();card();layTree();layTime();hud();shift()}
+ if(d.c){manual=manual===d.c?"":d.c;cams();calm=0;last=performance.now();kick()}
+ if(d.s){if(+d.s===sel)sel=0;pick(+d.s);if(d.j)stage.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}
+ if(b.id==="go")playing?stop():play()});
+$("year").addEventListener("input",e=>{stop();play.used=1;manual="";cams();last=performance.now();seek(e.target.value)});
+
+// taps, drag to turn the globe, pinch to zoom
+const pts=new Map();let g0=null,moved=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const near=([x,y])=>{let f=0,d=30;for(const n of ids){const m=M.get(n);if(m.a<.2||m.w<2)continue;const k=Math.hypot(x-cl(x,m.x1,m.x2),y-m.y1)+(view==="map"&&m.w<8?4:0);if(k<d){d=k;f=n}}
+ if(d>9){const b=boxes.find(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);if(b)f=b[4]}return f};
+cv.addEventListener("pointerdown",e=>{pts.set(e.pointerId,pos(e));moved=0;g0={...cam,p:[...pts.values()].map(p=>[...p])}});
+cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p=pos(e),was=pts.get(e.pointerId);moved+=Math.hypot(p[0]-was[0],p[1]-was[1]);pts.set(e.pointerId,p);if(view!=="map"||!g0||moved<6)return;
+ const q=[...pts.values()];if(q.length===1&&e.pointerType!=="mouse")return;const c=a=>[a.reduce((s,v)=>s+v[0],0)/a.length,a.reduce((s,v)=>s+v[1],0)/a.length],a=c(g0.p),b=c(q);
+ let k=g0.k;if(q.length>1&&g0.p.length>1)k+=Math.log(Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])/Math.hypot(g0.p[0][0]-g0.p[1][0],g0.p[0][1]-g0.p[1][1]));
+ cam.k=cl(k,Math.log(180),Math.log(40000));const r=Math.exp(cam.k);cam.lon=g0.lon-(b[0]-a[0])/r*57.3/Math.cos(g0.lat/57.3);cam.lat=cl(g0.lat+(b[1]-a[1])/r*57.3,-10,80);manual="free";stop();cams();calm=0;kick()});
+const upp=e=>{const was=pts.has(e.pointerId);pts.delete(e.pointerId);if(was&&e.type==="pointerup"&&moved<8&&!pts.size){const n=near(pos(e));if(n)pick(n)}g0=pts.size?{...cam,p:[...pts.values()].map(p=>[...p])}:null};
+cv.addEventListener("pointerup",upp);cv.addEventListener("pointercancel",upp);cv.addEventListener("pointerleave",upp);
+
+// ---------- start
+function start(d={}){
+ theme();const h=location.hash.slice(1);view=d.view||(["tree","time","map"].includes(h)?h:"map");if(d.year)year=d.year;
+ tabs();chips();card();cams();stop();seek(year);
+ let first=true;
+ const ro=new ResizeObserver(()=>{const w=stage.clientWidth,q=stage.clientHeight;if(!w||w===W&&q===H)return;W=w;H=q;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);layTree();layTime();
+  const c=aim();if(c){cam.lon=c[0];cam.lat=c[1];cam.k=c[2]}setProj();settle(.05,40);
+  if(first){first=false;const v=view;view="tree";for(const n of ids)Object.assign(M.get(n),target(n));view=v;for(const n of ids){const m=M.get(n),q=TL.get(1);if(view==="tree"){m.x1=m.x2=q[0];m.y1=m.y2=q[1]}}if(still){va.tree=va.time=va.map=0;va[view]=1}}
+  shift()});ro.observe(stage);
+ fetch("geo.json").then(r=>r.json()).then(o=>{const ml=c=>({type:"MultiLineString",coordinates:c}),mp=c=>({type:"MultiPolygon",coordinates:c.map(r=>[d3.geoArea({type:"Polygon",coordinates:[r]})>6.3?r.slice().reverse():r])});geo={w:mp(o.w),n:mp(o.n),b:ml(o.b),bl:ml(o.bl),st:ml(o.st),riv:ml(o.riv)};calm=0;kick()}).catch(()=>{});
+ const re=()=>{theme();calm=0;kick()};new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",re);
+ document.fonts?.ready.then(()=>{calm=0;kick()});
+ addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(["tree","time","map"].includes(v))show(v)});
+}
+window.claude?.hot?.snapshot?.(()=>({view,year}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
